@@ -1,0 +1,312 @@
+﻿@model IEnumerable<BPSystem.Models.Bill>
+@{
+    ViewData["Title"] = "All Bills";
+}
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.2);
+    }
+
+        .page-header h2 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 2rem;
+        }
+
+    .search-section {
+        background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        margin-bottom: 2rem;
+        border: 1px solid #e2e8f0;
+    }
+
+        .search-section p {
+            margin: 0;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .search-section input[type="text"] {
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+            .search-section input[type="text"]:focus {
+                border-color: #2563eb;
+                box-shadow: 0 0 0 0.25rem rgba(37, 99, 235, 0.15);
+                outline: none;
+            }
+
+        .search-section input[type="submit"] {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-left: 0.5rem;
+        }
+
+            .search-section input[type="submit"]:hover {
+                background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+            }
+
+    #autoSuggestContainer {
+        background: white;
+        border: 2px solid #2563eb;
+        border-radius: 8px;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.2);
+        padding: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+        #autoSuggestContainer input[type="button"] {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-weight: 500;
+            color: #334155;
+        }
+
+            #autoSuggestContainer input[type="button"]:hover {
+                background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+                border-color: #2563eb;
+                color: #2563eb;
+                transform: translateX(4px);
+            }
+
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        max-height: calc(100vh - 320px);
+        overflow-y: auto;
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+            .table thead th {
+                border-bottom: 2px solid #2563eb;
+                color: #1e293b;
+                font-weight: 700;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                letter-spacing: 0.5px;
+                padding: 1rem;
+            }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+            .table tbody tr:hover {
+                background-color: #f0f9ff;
+                transform: scale(1.01);
+                box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+            }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            color: #334155;
+        }
+
+    .btn {
+        border-radius: 6px;
+        padding: 0.4rem 0.8rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.3px;
+        margin: 0 0.15rem;
+    }
+
+    .btn-info {
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        color: white;
+    }
+
+        .btn-info:hover {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);
+        }
+
+    .btn-warning {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: white;
+    }
+
+        .btn-warning:hover {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+        }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+    }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+        }
+
+    .alert {
+        border: none;
+        border-radius: 10px;
+        padding: 1rem 1.25rem;
+        font-weight: 500;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        margin-top: 1.5rem;
+    }
+
+    .alert-info {
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        color: white;
+    }
+
+    @@media (max-width: 768px) {
+        .page-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .table {
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            font-size: 0.7rem;
+            padding: 0.3rem 0.6rem;
+            margin: 0.1rem;
+        }
+    }
+</style>
+
+<h2>All Customer Bills</h2>
+<form id="searchForm" action="/Bill/ViewAllBills" method="get" autocomplete="off">
+    <p>
+        Search User (First Name or Full Name):
+        <div>
+            <input type="text"
+                   id="searchString"
+                   name="searchString"
+                   autocomplete="off"
+                   onkeyup="XAjaxRequest(this.value);"
+                   style="width:180px" />
+            <input type="submit" value="Search" />
+            <br />
+            <div id="autoSuggestContainer"
+                 style="position:absolute;display:none;z-index:100;">
+            </div>
+        </div>
+    </p>
+</form>
+<script type="text/javascript">
+    function XAjaxRequest(searchString) {
+        if (searchString.length < 3) {
+            document.getElementById("autoSuggestContainer").innerHTML = "";
+            document.getElementById("autoSuggestContainer").style.display = "none";
+            return;
+        }
+        var xmlhttp = new XMLHttpRequest();
+        var url = "/Bill/ViewAllBillsAJAX?searchString=" + encodeURIComponent(searchString);
+        xmlhttp.open("GET", url, false);
+        xmlhttp.send();
+        var container = document.getElementById("autoSuggestContainer");
+        container.style.display = "block";
+        container.innerHTML = "";
+        var messageObject = JSON.parse(xmlhttp.responseText);
+        var autoSuggestions = "";
+        for (var i = 0; i < messageObject.length; i++) {
+            var fullName = messageObject[i].FullName;
+            autoSuggestions +=
+                "<input type=\"button\" value=\"" + fullName + "\" " +
+                "onclick=\"document.getElementById('searchString').value = this.value;" +
+                "document.getElementById('searchForm').submit();\" " +
+                "style=\"width:280px\" />";
+            autoSuggestions += "<br />";
+        }
+        container.innerHTML = autoSuggestions;
+    }
+</script>
+<div class="table-container">
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Bill Id</th>
+                <th>Biller</th>
+                <th>Account #</th>
+                <th>Amount Due</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var bill in Model)
+            {
+                <tr>
+                    <td>@bill.BillId</td>
+                    <td>@bill.Biller?.BillerName</td>
+                    <td>@bill.AccountNumber</td>
+                    <td>@bill.AmountDue.ToString("C")</td>
+                    <td>@bill.DueDate.ToString("yyyy-MM-dd")</td>
+                    <td>@bill.BillStatus</td>
+                    <td>
+                        <a asp-controller="Bill" asp-action="Details" asp-route-id="@bill.BillId" class="btn btn-sm btn-info">Details</a>
+                        <a asp-controller="Bill" asp-action="Edit" asp-route-id="@bill.BillId" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-controller="Bill" asp-action="Delete" asp-route-id="@bill.BillId" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No bills found.</div>
+}

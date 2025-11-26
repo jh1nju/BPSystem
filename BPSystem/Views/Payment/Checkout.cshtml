@@ -1,0 +1,21 @@
+﻿@model BPSystem.Models.Bill
+
+<div id="paypal-button-container"></div>
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=USD&intent=capture"></script>
+<script>
+    const billId = @Model.BillId;
+</script>
+<script>
+
+    paypal.Buttons({
+      createOrder: () => fetch('/api/paypal/create-order', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ billId })
+      }).then(r => r.json()).then(d => d.id),
+
+      onApprove: (data) => fetch(`/api/paypal/capture-order/${data.orderID}`, {
+        method: 'POST'
+      }).then(r => r.json()).then(d => alert('Payment completed'))
+    }).render('#paypal-button-container');
+</script>

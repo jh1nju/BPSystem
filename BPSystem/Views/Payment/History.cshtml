@@ -1,0 +1,167 @@
+﻿@model IEnumerable<BPSystem.Models.Payment>
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    }
+
+        .page-header h2 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 2rem;
+        }
+
+    .alert {
+        border: none;
+        border-radius: 10px;
+        padding: 1rem 1.25rem;
+        font-weight: 500;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .alert-info {
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        color: white;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+            .table thead th {
+                border-bottom: 2px solid #10b981;
+                color: #1e293b;
+                font-weight: 700;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                letter-spacing: 0.5px;
+                padding: 1rem;
+            }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+            .table tbody tr:hover {
+                background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+                transform: scale(1.01);
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);
+            }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            color: #334155;
+        }
+
+            .table tbody td:first-child {
+                font-weight: 500;
+                color: #64748b;
+                font-family: 'Courier New', monospace;
+            }
+
+            .table tbody td:nth-child(3) {
+                font-weight: 700;
+                color: #10b981;
+                font-size: 1.05rem;
+            }
+
+            .table tbody td:nth-child(4) {
+                font-weight: 600;
+                color: #2563eb;
+            }
+
+            .table tbody td:nth-child(5) {
+                font-family: 'Courier New', monospace;
+                color: #64748b;
+                font-size: 0.9rem;
+            }
+
+            .table tbody td:nth-child(6) {
+                font-weight: 600;
+            }
+
+                .table tbody td:nth-child(6):contains("Completed"),
+                .table tbody td:nth-child(6):contains("Paid"),
+                .table tbody td:nth-child(6):contains("Success") {
+                    color: #10b981;
+                }
+
+                .table tbody td:nth-child(6):contains("Pending") {
+                    color: #f59e0b;
+                }
+
+                .table tbody td:nth-child(6):contains("Failed") {
+                    color: #ef4444;
+                }
+
+    @@media (max-width: 768px) {
+        .page-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .table {
+            font-size: 0.9rem;
+        }
+
+            .table thead th,
+            .table tbody td {
+                padding: 0.75rem;
+            }
+    }
+</style>
+
+<h2>Payment History</h2>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No payments found.</div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Biller</th>
+                <th>Amount</th>
+                <th>Provider</th>
+                <th>Reference</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@(p.PaymentDate?.ToString("yyyy-MM-dd HH:mm") ?? "-")</td>
+                    <td>@p.Bill?.Biller?.BillerName</td>
+                    <td>@p.AmountPaid.ToString("C")</td>
+                    <td>@p.Provider</td>
+                    <td>@p.TransactionReference</td>
+                    <td>@p.PaymentStatus</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,22 @@
+USE [FS25_Group3_Project]
+GO
+
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Biller](
+	[BillerId] [int] IDENTITY(1,1) NOT NULL,
+	[BillerName] [nvarchar](max) NULL,
+	[ServiceType] [nvarchar](max) NULL,
+	[ContactEmail] [nvarchar](max) NULL,
+ CONSTRAINT [PK_Biller] PRIMARY KEY CLUSTERED 
+(
+	[BillerId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+
+

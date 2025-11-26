@@ -1,0 +1,128 @@
+﻿@using BPSystem.Models
+@model IEnumerable<PaymentMethod>
+
+@{
+    ViewData["Title"] = "Payment Methods";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">Saved Payment Methods</div>
+            <div class="card-body">
+                @if (!Model.Any())
+                {
+                    <div class="alert alert-info">You have no saved payment methods.</div>
+                }
+                else
+                {
+                    <ul class="list-group">
+                        @foreach (var pm in Model)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>@pm.DisplayName</strong>
+                                    <div class="small text-muted">
+                                        @if (pm.Provider == PaymentProvider.Stripe)
+                                        {
+                                            <span>Card •••• @pm.Last4 @if(!string.IsNullOrWhiteSpace(pm.CardBrand)){
+                                            <span>• @pm.CardBrand</span>
+                                        }
+        </span>
+                                    }
+                                                                else if (pm.Provider == PaymentProvider.PayPal)
+                                    {
+                                        <span>PayPal • @pm.PayPalEmail</span>
+                                    }
+                                    <div>Added @pm.CreatedAt.ToLocalTime().ToString("g")</div>
+                                </div>
+                            </div>
+
+                            <div class="btn-group btn-group-sm">
+                                <form asp-action="SetDefault" method="post" style="display:inline;">
+                                    <input type="hidden" name="id" value="@pm.MethodId" />
+                                    <button class="btn btn-outline-primary" type="submit" @(pm.IsDefault == true ? "disabled" : "")>@(pm.IsDefault == true ? "Default" : "Set default")</button>
+                                </form>
+
+                                <form asp-action="Remove" method="post" style="display:inline;" onsubmit="return confirm('Remove this payment method?');">
+                                    <input type="hidden" name="id" value="@pm.MethodId" />
+                                    <button class="btn btn-outline-danger">Remove</button>
+                                </form>
+                            </div>
+                        </li>
+                    }
+                </ul>
+                                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">Add Payment Method</div>
+            <div class="card-body">
+                <ul class="nav nav-tabs" id="pmTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="stripe-tab" data-bs-toggle="tab" data-bs-target="#stripe" type="button" role="tab">Stripe (card)</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="paypal-tab" data-bs-toggle="tab" data-bs-target="#paypal" type="button" role="tab">PayPal</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content mt-3">
+                    <div class="tab-pane fade show active" id="stripe" role="tabpanel">
+                        <p class="small text-muted">Card data is collected client-side by Stripe Elements. The client returns a payment method id that we send to the server.</p>
+
+                        <form id="stripe-add-form" asp-action="Add" method="post">
+                            <input type="hidden" name="provider" value="Stripe" />
+                            <input type="hidden" id="providerToken" name="providerToken" />
+                            <input type="hidden" id="displayName" name="displayName" />
+                            <input type="hidden" id="last4" name="last4" />
+                            <input type="hidden" id="brand" name="brand" />
+                            <input type="hidden" id="expMonth" name="expMonth" />
+                            <input type="hidden" id="expYear" name="expYear" />
+
+                            <div id="stripe-element"></div>
+                            <div id="stripe-error" class="text-danger small mt-2"></div>
+
+                            <button id="stripe-submit" class="btn btn-primary mt-3">Save Card</button>
+                        </form>
+
+                        <script src="https://js.stripe.com/v3/"></script>
+                        <script src="~/js/stripe-add-card.js"></script>
+                    </div>
+
+                    <div class="tab-pane fade" id="paypal" role="tabpanel">
+                        <p class="small text-muted">Use PayPal vault / billing agreement to save a payment source. The example below is a placeholder — integrate using your PayPal product and server-side flow.</p>
+
+                        <div id="paypal-button-container"></div>
+
+                        <form id="paypal-add-form" asp-action="Add" method="post" style="display:none;">
+                            <input type="hidden" name="provider" value="PayPal" />
+                            <input type="hidden" id="paypalToken" name="providerToken" />
+                            <input type="hidden" id="paypalEmail" name="paypalEmail" />
+                            <input type="hidden" id="paypalPayerId" name="paypalPayerId" />
+                        </form>
+
+                        <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&vault=true&intent=tokenize"></script>
+                        <script>
+                            paypal.Buttons({
+                                createBillingAgreement: function(data, actions) {
+                                    return actions.billingAgreement.create({});
+                                },
+                                onApprove: function(data, actions) {
+                                    document.getElementById('paypalToken').value = data.billingToken || data.paymentToken || data.orderID || '';
+                                    document.getElementById('paypalPayerId').value = data.payerID || '';
+                                    document.getElementById('paypal-add-form').submit();
+                                }
+                            }).render('#paypal-button-container');
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

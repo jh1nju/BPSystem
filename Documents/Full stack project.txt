@@ -1,0 +1,42 @@
+Full stack project
+
+citizen.manukautech.info,6304
+FS25_Group3
+fBit$99110
+FS25_Group3_Project
+
+"ConnectionStrings": {
+  "DefaultConnection": "Server=citizen.manukautech.info,6304;Database=FS25_Group3_Project;UID=FS25_Group3;PWD=fBit$99110;encrypt=true;trustservercertificate=true"
+}
+
+BillsPaymentDBContext
+
+User accounts logins - 
+
+admin@example.com	Admin@123
+tester@example.com      Admin@123
+user@example.com	User@123
+
+
+cd "D:\MIT 2\FullStack\BPSystem\BPSystem"
+
+
+paypal test logins - 
+uid - sb-y4utm47771342@personal.example.com
+password - RqC4.-dF
+
+external apis - paypal, stripe, google authentication
+
+google auth keys - 
+https://localhost:7126/signin-google
+ClientID - 318853374217-3a68uknpu1rghjse1npc2pvfa9o3981i.apps.googleusercontent.com
+secret - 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
+ 
+
+Add-migration migrationName -context BillsPaymentDBContext
+Update-database -context BillsPaymentDBContext
+
+
+twilio recovery code: E7B7TZFRVVJ5ZYZPHFPHM5GY
+
+https://localhost:7186/Admin/Users

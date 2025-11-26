@@ -1,0 +1,23 @@
+@model BPSystem.Models.AppUser
+<h2>Edit User</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <div class="mb-2">
+        <label>UserName</label>
+        <input class="form-control" name="userName" value="@Model.UserName" />
+    </div>
+    <div class="mb-2">
+        <label>Email</label>
+        <input class="form-control" name="email" value="@Model.Email" />
+    </div>
+    <div class="mb-2">
+        <label>First Name</label>
+        <input class="form-control" name="firstName" value="@Model.FirstName" />
+    </div>
+    <div class="mb-2">
+        <label>Last Name</label>
+        <input class="form-control" name="lastName" value="@Model.LastName" />
+    </div>
+    <button class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

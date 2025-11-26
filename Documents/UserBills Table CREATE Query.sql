@@ -1,0 +1,39 @@
+USE [FS25_Group3_Project]
+GO
+
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[UserBills](
+	[UserId] [nvarchar](450) NOT NULL,
+	[BillId] [int] NOT NULL,
+	[AddedAt] [datetime2](7) NOT NULL,
+	[IsFavorite] [bit] NOT NULL,
+ CONSTRAINT [PK_UserBills] PRIMARY KEY CLUSTERED 
+(
+	[UserId] ASC,
+	[BillId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[UserBills]  WITH CHECK ADD  CONSTRAINT [FK_UserBills_AspNetUsers_UserId] FOREIGN KEY([UserId])
+REFERENCES [dbo].[AspNetUsers] ([Id])
+ON DELETE CASCADE
+GO
+
+ALTER TABLE [dbo].[UserBills] CHECK CONSTRAINT [FK_UserBills_AspNetUsers_UserId]
+GO
+
+ALTER TABLE [dbo].[UserBills]  WITH CHECK ADD  CONSTRAINT [FK_UserBills_Bill_BillId] FOREIGN KEY([BillId])
+REFERENCES [dbo].[Bill] ([BillId])
+ON DELETE CASCADE
+GO
+
+ALTER TABLE [dbo].[UserBills] CHECK CONSTRAINT [FK_UserBills_Bill_BillId]
+GO
+
+

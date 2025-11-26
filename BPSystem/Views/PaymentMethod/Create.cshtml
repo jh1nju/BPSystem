@@ -1,0 +1,93 @@
+﻿@model BPSystem.Models.PaymentMethod
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Create</h1>
+
+<h4>PaymentMethod</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="UserId" class="control-label"></label>
+                <select asp-for="UserId" class ="form-control" asp-items="ViewBag.UserId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Provider" class="control-label"></label>
+                <select asp-for="Provider" class="form-control"></select>
+                <span asp-validation-for="Provider" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ProviderToken" class="control-label"></label>
+                <input asp-for="ProviderToken" class="form-control" />
+                <span asp-validation-for="ProviderToken" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DisplayName" class="control-label"></label>
+                <input asp-for="DisplayName" class="form-control" />
+                <span asp-validation-for="DisplayName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Last4" class="control-label"></label>
+                <input asp-for="Last4" class="form-control" />
+                <span asp-validation-for="Last4" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CardBrand" class="control-label"></label>
+                <input asp-for="CardBrand" class="form-control" />
+                <span asp-validation-for="CardBrand" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ExpMonth" class="control-label"></label>
+                <input asp-for="ExpMonth" class="form-control" />
+                <span asp-validation-for="ExpMonth" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ExpYear" class="control-label"></label>
+                <input asp-for="ExpYear" class="form-control" />
+                <span asp-validation-for="ExpYear" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PayPalPayerId" class="control-label"></label>
+                <input asp-for="PayPalPayerId" class="form-control" />
+                <span asp-validation-for="PayPalPayerId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PayPalEmail" class="control-label"></label>
+                <input asp-for="PayPalEmail" class="form-control" />
+                <span asp-validation-for="PayPalEmail" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IsDefault" class="control-label"></label>
+                <input asp-for="IsDefault" class="form-control" />
+                <span asp-validation-for="IsDefault" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CreatedAt" class="control-label"></label>
+                <input asp-for="CreatedAt" class="form-control" />
+                <span asp-validation-for="CreatedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Notes" class="control-label"></label>
+                <input asp-for="Notes" class="form-control" />
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

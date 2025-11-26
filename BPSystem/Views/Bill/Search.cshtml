@@ -1,0 +1,356 @@
+﻿@using BPSystem.Models
+@model BPSystem.ViewModels.BillSearchViewModel
+
+@{
+    ViewData["Title"] = "Search Bills";
+    string placeholder = "Enter account number";
+    if (!string.IsNullOrEmpty(Model.ServiceType))
+    {
+        switch (Model.ServiceType.ToLowerInvariant())
+        {
+            case "network":
+                placeholder = "Phone number (no country code, no leading 0)";
+                break;
+            case "electricity":
+                placeholder = "EL-123-456-789";
+                break;
+            case "water":
+                placeholder = "WT-123-456-789";
+                break;
+            case "gas":
+                placeholder = "GS-123-456-789";
+                break;
+            case "transport":
+                placeholder = "TR-123-456";
+                break;
+        }
+    }
+}
+
+<style>
+    .search-header {
+        background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.2);
+    }
+
+        .search-header h2 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 2rem;
+        }
+
+    .alert {
+        border: none;
+        border-radius: 10px;
+        padding: 1rem 1.25rem;
+        font-weight: 500;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        margin-bottom: 1.5rem;
+    }
+
+    .alert-success {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+    }
+
+    .alert-info {
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        color: white;
+    }
+
+    .alert-danger {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+    }
+
+    .alert-warning {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: white;
+    }
+
+    .search-form-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        margin-bottom: 2rem;
+        border: 1px solid #e2e8f0;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .form-select, .form-control {
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+        .form-select:focus, .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 0.25rem rgba(37, 99, 235, 0.15);
+            outline: none;
+        }
+
+        .form-select:disabled, .form-control:disabled {
+            background-color: #f1f5f9;
+            cursor: not-allowed;
+        }
+
+    .form-text {
+        color: #64748b;
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+        font-style: italic;
+    }
+
+    .btn {
+        border-radius: 8px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+    .btn-outline-primary {
+        border: 2px solid #2563eb;
+        color: #2563eb;
+        background: white;
+    }
+
+        .btn-outline-primary:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+    .btn-sm {
+        padding: 0.4rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+            .table thead th {
+                border-bottom: 2px solid #2563eb;
+                color: #1e293b;
+                font-weight: 700;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                letter-spacing: 0.5px;
+                padding: 1rem;
+            }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+            .table tbody tr:hover {
+                background-color: #f0f9ff;
+                transform: scale(1.01);
+                box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+            }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            color: #334155;
+        }
+
+    @@media (max-width: 768px) {
+        .search-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .search-form-card {
+            padding: 1.5rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .table {
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+<h2 class="mb-3">@ViewData["Title"]</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Info"] != null)
+{
+    <div class="alert alert-info">@TempData["Info"]</div>
+}
+
+<form method="get" asp-action="Search" class="row g-3 mb-4" id="searchForm">
+    <div class="col-md-4">
+        <label class="form-label">Biller</label>
+        <select name="billerId" class="form-select" required id="billerSelect">
+            <option value="">-- select biller --</option>
+            @foreach (var b in Model.Billers)
+            {
+                if (Model.SelectedBillerId == b.BillerId)
+                {
+                    <option value="@b.BillerId" selected>
+                        @b.BillerName (@b.ServiceType)
+                    </option>
+                }
+                else
+                {
+                    <option value="@b.BillerId">
+                        @b.BillerName (@b.ServiceType)
+                    </option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-md-5">
+        <label class="form-label">Account / Reference</label>
+        <input type="text"
+               name="q"
+               value="@Model.Query"
+               class="form-control"
+               placeholder="@placeholder"
+        @(Model.SelectedBillerId == null ? "disabled" : "") id="accountInput" />
+        <div class="form-text" id="formatHelp">
+            @{
+                if (string.IsNullOrEmpty(Model.ServiceType))
+                {
+                    <text>Select a biller to see format rules.</text>
+                    ;
+                }
+                else
+                {
+                    switch (Model.ServiceType.ToLowerInvariant())
+                    {
+                        case "network":
+                            <text>Digits only, no leading 0. Example: 712345678</text>
+                            ;
+                            break;
+                        case "electricity":
+                            <text>Format: EL-123-456-789</text>
+                            ;
+                            break;
+                        case "water":
+                            <text>Format: WT-123-456-789</text>
+                            ;
+                            break;
+                        case "gas":
+                            <text>Format: GS-123-456-789</text>
+                            ;
+                            break;
+                        case "transport":
+                            <text>Example: TR-123-456</text>
+                            ;
+                            break;
+                        default:
+                            <text>Unknown pattern.</text>
+                            ;
+                            break;
+                    }
+                }
+            }
+        </div>
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+
+</form>
+
+@if (Model.WrongFormat)
+{
+    <div class="alert alert-danger">Wrong account number!</div>
+}
+
+@if (Model.NoBills && !Model.WrongFormat)
+{
+    <div class="alert alert-warning">
+        This account number does not have any @Model.BillerName bills at the moment.
+    </div>
+}
+
+@if (Model.Results != null && Model.Results.Any() && !Model.WrongFormat)
+{
+    <table class="table table-striped align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Account</th>
+                <th>Biller</th>
+                <th>Amount Due</th>
+                <th>Due Date</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var bill in Model.Results)
+            {
+                <tr>
+                    <td>@bill.AccountNumber</td>
+                    <td>@bill.Biller?.BillerName</td>
+                    <td>@bill.AmountDue.ToString("C")</td>
+                    <td>@(bill.DueDate == default ? "—" : bill.DueDate.ToShortDateString())</td>
+                    <td class="text-end">
+                        <form asp-action="AddToMyAccount" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="billId" value="@bill.BillId" />
+                            <input type="hidden" name="billerId" value="@Model.SelectedBillerId" />
+                            <input type="hidden" name="returnQuery" value="@Model.Query" />
+                            <button type="submit" class="btn btn-outline-primary btn-sm">Add</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+}

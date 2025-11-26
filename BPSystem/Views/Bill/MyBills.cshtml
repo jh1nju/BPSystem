@@ -1,0 +1,229 @@
+﻿@using BPSystem.Models
+@model IEnumerable<Bill>
+@{
+    ViewData["Title"] = "My Bills";
+    var totalDue = Model.Sum(b => b.AmountDue);
+}
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.2);
+    }
+
+        .page-header h2 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 2rem;
+        }
+
+    .alert {
+        border: none;
+        border-radius: 10px;
+        padding: 1rem 1.25rem;
+        font-weight: 500;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .alert-success {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+    }
+
+    .alert-info {
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        color: white;
+    }
+
+    .alert-danger {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+    }
+
+    .alert-warning {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: white;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        height: auto;
+    }
+
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+            .table thead th {
+                border-bottom: 2px solid #2563eb;
+                color: #1e293b;
+                font-weight: 700;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                letter-spacing: 0.5px;
+                padding: 1rem;
+            }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+            .table tbody tr:hover {
+                background-color: #f0f9ff;
+                transform: scale(1.01);
+                box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+            }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            color: #334155;
+        }
+
+    .btn {
+        border-radius: 8px;
+        padding: 0.5rem 1.25rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+    .btn-success {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+    }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+        }
+
+    .btn-outline-danger {
+        border: 2px solid #ef4444;
+        color: #ef4444;
+        background: white;
+    }
+
+        .btn-outline-danger:hover {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border-color: #ef4444;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+        }
+
+    .btn-sm {
+        padding: 0.4rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    @@media (max-width: 768px) {
+        .page-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .table {
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            font-size: 0.75rem;
+            padding: 0.4rem 0.8rem;
+        }
+    }
+</style>
+
+<h2 class="mb-3">@ViewData["Title"]</h2>
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Info"] != null)
+{
+    <div class="alert alert-info">@TempData["Info"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">You have not added any bills yet.</div>
+    <!-- FIX: controller should be singular "Bill" -->
+    <a asp-controller="Bill" asp-action="Search" class="btn btn-primary">Search Bills</a>
+}
+else
+{
+    <div class="alert alert-info mb-3">
+        Total outstanding: <strong>@totalDue.ToString("C")</strong>
+    </div>
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Biller</th>
+                <th>Account Number</th>
+                <th>Status</th>
+                <th>Amount Due</th>
+                <th>Due Date</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var bill in Model)
+            {
+                <tr>
+                    <td>@bill.Biller?.BillerName</td>
+                    <td>@bill.AccountNumber</td>
+                    <td>@bill.BillStatus</td>
+                    <td>@(bill == null ? "—" : bill.AmountDue.ToString("C"))</td>
+                    <td>@(bill.DueDate == default ? "—" : bill.DueDate.ToShortDateString())</td>
+                    <td class="text-end">
+                        <form asp-controller="Payment" asp-action="Start" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="billId" value="@bill.BillId" />
+                            <button type="submit" class="btn btn-success btn-sm">Pay</button>
+                        </form>
+                        <form asp-action="RemoveFromMyAccount" method="post" class="d-inline"
+                              onsubmit="return confirm('Remove this bill from your account?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="billId" value="@bill.BillId" />
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
