@@ -212,7 +212,7 @@ namespace BPSystem.Controllers
                     if (bill != null)
                     {
                         bill.AmountDue = 0m;
-                        bill.BillStatus = "Completed";
+                        
                         bill.BillStatus = "Paid";
                     }
 
